@@ -30,7 +30,7 @@ const PROJECTS = [[p1, 'Glass door in a kitchen opening onto a courtyard'], [p2,
 const BRANDS = [[chawla, 'Chawla Aluminium'], [prime, 'Prime Aluminium Industries'], [luckyLogo, 'Lucky Aluminum'], [ghani, 'Ghani Glass'], [tariq, 'Tariq Float Glass']];
 const STATS = [['Glass work experience', '20+', 'Years of expertise in quality glasswork and craftsmanship.'], ['Aluminium work experience', '8+', 'Years of experience in aluminium solutions and installation.'], ['Trusted suppliers', '02', 'Trusted glass sources: Ghani Glass and Tariq Float.']];
 const EXPERTISE = [['Home', '#home'], ['About Us', '#approach'], ['Services', '#expertise'], ['Our Work', '#projects'], ['Contact Us', '#contact']];
-const AREAS = [['Glass Installation', 'Glass Partitions','Decorative Glass', 'Custom Glass Work'], ['Aluminium Windows', 'Aluminium Doors', 'Custom Aluminium Work']];
+const AREAS = [['Glass Installation', 'Glass Partitions','Decorative Glass', 'Custom Glass Work'], ['Aluminium Windows', 'Aluminium Doors', 'Custom Aluminium Work', 'Aluminum Cabinets']];
 
 // Only plain web links or in-page anchors are allowed for project links
 const projectLink = (u) => (typeof u === 'string' && /^(https?:\/\/|#)/.test(u.trim()) ? u.trim() : null);

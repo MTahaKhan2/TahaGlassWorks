@@ -6,6 +6,7 @@ img{display:block;max-width:100%}ul{list-style:none;padding:0}a{color:inherit;te
 :focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
 .wrap{width:var(--wrap);margin-inline:auto}
 section{margin-top:clamp(56px,8vw,110px)}
+#home{margin-top:clamp(40px,1vw,14px)}
 .btn,.pill{display:inline-flex;align-items:center;gap:10px;font:600 14px/1 inherit;font-family:inherit;border:0;border-radius:999px;padding:15px 24px;cursor:pointer;background:var(--navy);color:#fff;transition:background .2s}
 .btn:hover{background:#12294f}.btn:disabled{opacity:.6;cursor:wait}
 .btn-white{background:#fff;color:var(--ink);padding:18px 34px;font-size:15px}.btn-white:hover{background:#e8eefc}
