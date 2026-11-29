@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Instagram, Facebook, Close, Quote } from './Icons.jsx';
+import { ArrowUpRight, Instagram, Facebook, Close, Quote, Menu } from './Icons.jsx';
 import { TESTIMONIALS } from './testimonials.js';
 import logo from './assets/Logo.svg';
 import logoWhite from './assets/Logo-white.svg';
@@ -30,8 +30,27 @@ const PROJECTS = [[p1, 'Glass door in a kitchen opening onto a courtyard'], [p2,
 const BRANDS = [[chawla, 'Chawla Aluminium'], [prime, 'Prime Aluminium Industries'], [luckyLogo, 'Lucky Aluminum'], [ghani, 'Ghani Glass'], [tariq, 'Tariq Float Glass']];
 const STATS = [['Glass work experience', '20+', 'Years of expertise in quality glasswork and craftsmanship.'], ['Aluminium work experience', '8+', 'Years of experience in aluminium solutions and installation.'], ['Trusted suppliers', '02', 'Trusted glass sources: Ghani Glass and Tariq Float.']];
 const EXPERTISE = [['Home', '#home'], ['About Us', '#approach'], ['Services', '#expertise'], ['Our Work', '#projects'], ['Contact Us', '#contact']];
-const AREAS = [['Glass Installation', 'Glass Partitions', 'Graphics & Animations', 'Decorative Glass', 'Custom Glass Work'], ['Aluminium Windows', 'Aluminium Doors', 'Custom Aluminium Work']];
+const AREAS = [['Glass Installation', 'Glass Partitions','Decorative Glass', 'Custom Glass Work'], ['Aluminium Windows', 'Aluminium Doors', 'Custom Aluminium Work']];
 
+// Only plain web links or in-page anchors are allowed for project links
+const projectLink = (u) => (typeof u === 'string' && /^(https?:\/\/|#)/.test(u.trim()) ? u.trim() : null);
+const photoSrc = (u) => (typeof u === 'string' && /^(https?:\/\/|\/)/.test(u.trim()) ? u.trim() : null);
+const initials = (n = '') => n.trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+const Avatar = ({ name, photo }) => (photoSrc(photo) ? <img className="avatar" src={photoSrc(photo)} alt="" loading="lazy" /> : <span className="avatar" aria-hidden="true">{initials(name)}</span>);
+// true once the element has scrolled into view (used for the reveal animation)
+function useInView() {
+  const ref = useRef(null);
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (!('IntersectionObserver' in window)) { setSeen(true); return; }
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSeen(true); io.disconnect(); } }, { threshold: 0.2 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return [ref, seen];
+}
 const Btn = ({ children, ...rest }) => <button type="button" className="btn" {...rest}>{children}</button>;
 const WaPill = ({ site, light }) => (
   <a className={`pill ${light ? 'pill-light' : ''}`} href={site.whatsapp} target="_blank" rel="noreferrer">
@@ -95,16 +114,32 @@ function ContactModal({ open, onClose, services }) {
 export default function App() {
   const [site, setSite] = useState(DEFAULTS);
   const [open, setOpen] = useState(false);
+  const [qRef, qSeen] = useInView();
+  const [menu, setMenu] = useState(false);
+  useEffect(() => {
+    const onKey = (e) => e.key === 'Escape' && setMenu(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
   useEffect(() => { fetch('/api/site').then((r) => r.json()).then((d) => setSite({ ...DEFAULTS, ...d })).catch(() => {}); }, []);
   const quote = () => setOpen(true);
   const track = [...PROJECTS, ...PROJECTS];
 
   return (
     <>
-      <header className="nav wrap">
-        <a href="#home" aria-label="TGW home"><img src={logo} alt="TGW" className="logo" /></a>
-        <nav aria-label="Main">{NAV.map(([t, h], i) => <a key={t} href={h} className={i === 0 ? 'on' : ''}>{t}</a>)}</nav>
-        <Btn onClick={quote}>Get in Touch</Btn>
+      <header className="nav">
+        <div className="wrap nav-in">
+          <a href="#home" aria-label="TGW home"><img src={logo} alt="TGW" className="logo" /></a>
+          <nav id="site-nav" aria-label="Main" className={menu ? 'open' : ''} onClick={(e) => e.target.closest('a') && setMenu(false)}>
+            {NAV.map(([t, h], i) => <a key={t} href={h} className={i === 0 ? 'on' : ''}>{t}</a>)}
+          </nav>
+          <div className="nav-actions">
+            <Btn onClick={quote}>Get in Touch</Btn>
+            <button type="button" className="burger" aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} aria-controls="site-nav" onClick={() => setMenu((m) => !m)}>
+              {menu ? <Close /> : <Menu />}
+            </button>
+          </div>
+        </div>
       </header>
 
       <main>
@@ -148,21 +183,6 @@ export default function App() {
           <div className="center"><a className="btn" href={`${site.whatsapp}?text=${encodeURIComponent('Hi, I would like to see more of your projects.')}`} target="_blank" rel="noreferrer">View All Projects</a></div>
         </section>
 
-        {TESTIMONIALS.length > 0 && (
-          <section id="testimonials" className="wrap">
-            <div className="head"><h2 className="title">What our <em>clients</em> say</h2><p>Real feedback from homeowners and businesses we have worked with.</p></div>
-            <div className="quotes">
-              {TESTIMONIALS.map((t, i) => (
-                <figure key={i} className={`quote ${i === 0 ? 'quote-on' : ''}`}>
-                  <Quote />
-                  <blockquote>{t.quote}</blockquote>
-                  <figcaption><strong>{t.name}</strong>{t.detail && <span>{t.detail}</span>}</figcaption>
-                </figure>
-              ))}
-            </div>
-          </section>
-        )}
-
         <section id="materials" className="wrap split">
           <Label>Quality Materials We Choose</Label>
           <div>
@@ -172,6 +192,26 @@ export default function App() {
             <div className="row"><Btn onClick={quote}>Get in Touch</Btn><WaPill site={site} /></div>
           </div>
         </section>
+
+        {TESTIMONIALS.length > 0 && (
+          <section id="testimonials" className="wrap">
+            <div className="head"><h2 className="title">What our <em>clients</em> say</h2><p>Real feedback from homeowners and businesses we have worked with.</p></div>
+            <div ref={qRef} className={`quotes ${qSeen ? 'in' : ''}`}>
+              {TESTIMONIALS.map((t, i) => (
+                <figure key={i} className={`quote ${i === 0 ? 'quote-on' : ''}`} style={{ '--i': i }}>
+                  <Quote />
+                  <blockquote>{t.quote}</blockquote>
+                  <div className="who"><Avatar name={t.name} photo={t.photo} /><figcaption><strong>{t.name}</strong>{t.detail && <span>{t.detail}</span>}</figcaption></div>
+                  {projectLink(t.projectUrl) && (
+                    <a className="btn" href={projectLink(t.projectUrl)} {...(/^https?:/.test(t.projectUrl) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+                      View Project <ArrowUpRight />
+                    </a>
+                  )}
+                </figure>
+              ))}
+            </div>
+          </section>
+        )}
 
         <section className="wrap">
           <div className="cta" style={{ '--bg': `url(${ctaBg})` }}>
