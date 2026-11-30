@@ -148,6 +148,7 @@ export default function App() {
           <a href="#home" aria-label={t.homeAria}><img src={logo} alt="TGW" className="logo" /></a>
           <nav id="site-nav" aria-label="Main" className={menu ? 'open' : ''} onClick={(e) => e.target.closest('a') && setMenu(false)}>
             {t.nav.map(([label, href], i) => <a key={href} href={href} className={i === 0 ? 'on' : ''}>{label}</a>)}
+            <button type="button" className="lang lang-menu" lang={rtl ? 'en' : 'ur'} aria-label={t.switchLabel} onClick={() => { setLang(rtl ? 'en' : 'ur'); setMenu(false); }}>{t.switchTo}</button>
           </nav>
           <div className="nav-actions">
             <button type="button" className="lang" lang={rtl ? 'en' : 'ur'} aria-label={t.switchLabel} onClick={() => setLang(rtl ? 'en' : 'ur')}>{t.switchTo}</button>

@@ -86,10 +86,10 @@ footer .title em{color:#4a78c4}
 .done{display:grid;gap:14px;justify-items:start;padding-top:12px}
 .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .quote{margin:0;border:1px solid var(--line);background:#fafafa;border-radius:10px;padding:clamp(20px,2.2vw,32px);display:flex;flex-direction:column;gap:20px;justify-content:space-between;min-height:260px;color:var(--ink)}
-.quote svg{color:var(--navy);opacity:.9}
+.quote>svg{color:var(--navy);opacity:.9}
 .quote blockquote{margin:0;font-size:clamp(17px,1.5vw,20px);font-weight:300;line-height:1.45}
 .quote figcaption{display:grid;gap:2px;font-size:14px}.quote figcaption strong{font-weight:700;font-size:16px}.quote figcaption span{color:var(--mute)}
-.quote .btn{align-self:flex-start;padding:13px 20px;font-size:13px}.btn svg{width:14px;height:14px}
+.quote .btn{align-self:flex-start;padding:13px 20px;font-size:13px}.btn svg{width:16px;height:16px;flex:none}
 .quote-on .btn{background:#fff;color:var(--ink)}.quote-on .btn:hover{background:#e8eefc}
 .quote{opacity:0;transition:transform .3s ease,box-shadow .3s ease}
 .quotes.in .quote{opacity:1;animation:rise .7s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i) * 140ms)}
@@ -98,7 +98,7 @@ footer .title em{color:#4a78c4}
 .who{display:flex;align-items:center;gap:14px}
 .avatar{flex:none;width:52px;height:52px;border-radius:50%;object-fit:cover;display:grid;place-items:center;font-weight:700;font-size:17px;background:#e4ebf7;color:var(--navy)}
 .quote-on .avatar{background:rgba(255,255,255,.16);color:#fff}
-.quote-on{background:var(--navy);color:#fff;border-color:var(--navy)}.quote-on svg{color:#fff}.quote-on figcaption span{color:#c9d4ea}
+.quote-on{background:var(--navy);color:#fff;border-color:var(--navy)}.quote-on>svg{color:#fff}.quote-on figcaption span{color:#c9d4ea}
 @media(max-width:900px){
  .burger{display:grid}
  .nav nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#fff;padding:4px 24px 20px;box-shadow:0 18px 30px -18px rgba(0,0,0,.25);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .2s ease,transform .2s ease,visibility .2s}
@@ -133,3 +133,11 @@ html[dir=rtl] .dot svg,html[dir=rtl] .btn svg{transform:scaleX(-1)}
 @media(min-width:1041px){html[dir=rtl] .hero{background-position:15% center}}
 @media(max-width:1040px){html[dir=rtl] .hero{background:linear-gradient(to top,#111214 36%,rgba(17,18,20,0) 64%),var(--hero) left top/auto 62% no-repeat #111214}}
 @media(max-width:520px){.lang{padding:10px 12px}}
+
+/* Phone: language switch lives inside the hamburger menu */
+.btn{white-space:nowrap}
+.lang-menu{display:none}
+@media(max-width:900px){
+ .nav-actions .lang{display:none}
+ .nav nav .lang-menu{display:inline-block;align-self:flex-start;margin-top:16px}
+}

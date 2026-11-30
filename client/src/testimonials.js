@@ -15,7 +15,7 @@ export const TESTIMONIALS = [
     name: 'Ahmed Raza',
     detail: 'Glass partition, Mirpur Khas',
     ur: { quote: 'ٹیم نے ہر چیز دو بار ناپی اور ہماری شیشے کی پارٹیشن بالکل ٹھیک فٹ ہوئی۔ فنشنگ صاف تھی اور انہوں نے جگہ بھی صاف چھوڑی۔', name: 'احمد رضا', detail: 'شیشے کی پارٹیشن، میرپور خاص' },
-    photo: '',
+    photo: '/testimonials/ahmed.png',
     projectUrl: '#projects',
   },
   {
@@ -23,7 +23,7 @@ export const TESTIMONIALS = [
     name: 'Fatima Noor',
     detail: 'Aluminium windows, Hyderabad',
     ur: { quote: 'ہم نے اپنی تمام کھڑکیاں ایلومینیم فریموں میں بدلوائیں۔ وہ شاندار لگتی ہیں، آسانی سے چلتی ہیں اور تنصیب جلدی ہو گئی۔', name: 'فاطمہ نور', detail: 'ایلومینیم کھڑکیاں، حیدرآباد' },
-    photo: '',
+    photo: '/testimonials/fatima.png',
     projectUrl: '#projects',
   },
   {
@@ -31,7 +31,7 @@ export const TESTIMONIALS = [
     name: 'Bilal Shaikh',
     detail: 'Shop front glass, Mirpur Khas',
     ur: { quote: 'مواد کا معیار اچھا اور قیمت ایماندارانہ۔ دکان کے سامنے کا شیشہ وقت پر لگ گیا اور بہت اچھا لگ رہا ہے۔', name: 'بلال شیخ', detail: 'دکان کا فرنٹ گلاس، میرپور خاص' },
-    photo: '',
+    photo: '/testimonials/bilal.png',
     projectUrl: '#projects',
   },
 ];
