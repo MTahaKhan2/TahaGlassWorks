@@ -23,12 +23,12 @@ app.use(express.json({ limit: '20kb' }));
 app.get('/api/site', (_req, res) => res.json(siteConfig()));
 app.get('/api/health', (_req, res) => res.json({ ok: true }));
 
-const limiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 5, standardHeaders: true, legacyHeaders: false, message: { error: 'Too many requests. Please try again in a few minutes.' } });
+const limiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 5, standardHeaders: true, legacyHeaders: false, message: { error: 'too_many_requests' } });
 
 app.post('/api/contact', limiter, async (req, res) => {
   if (req.body?.website) return res.json({ ok: true }); // honeypot: bots fill this
   const { d, errors } = validate(req.body);
-  if (Object.keys(errors).length) return res.status(400).json({ error: 'Please fix the highlighted fields.', errors });
+  if (Object.keys(errors).length) return res.status(400).json({ error: 'invalid_fields', errors });
   const entry = { id: Date.now().toString(36), ...d, createdAt: new Date().toISOString() };
   try {
     await fs.mkdir(path.dirname(dataFile), { recursive: true });
@@ -39,7 +39,7 @@ app.post('/api/contact', limiter, async (req, res) => {
     res.status(201).json({ ok: true });
   } catch (e) {
     console.error(e);
-    res.status(500).json({ error: 'Could not send your request. Please message us on WhatsApp.' });
+    res.status(500).json({ error: 'send_failed' });
   }
 });
 
