@@ -2,6 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Instagram, Facebook, Close, Quote, Menu } from './Icons.jsx';
 import { TESTIMONIALS } from './testimonials.js';
 import { copy } from './i18n.js';
+import { legal } from './legal.js';
+import CookieBanner from './CookieBanner.jsx';
+import { readConsent, saveConsent } from './consent.js';
 import logo from './assets/Logo.svg';
 import logoWhite from './assets/Logo-white.svg';
 import waIcon from './assets/whatsapp.svg';
@@ -115,12 +118,30 @@ function ContactModal({ open, onClose, services, whatsapp, t }) {
   );
 }
 
+function Legal({ doc, text }) {
+  return (
+    <article className="legal wrap">
+      <a className="back" href="/">{text.back}</a>
+      <h1>{doc.title}</h1>
+      <p className="muted">{text.updatedLabel} {doc.updated}</p>
+      <p>{doc.intro}</p>
+      {doc.sections.map(([h, p], i) => <div key={i} className="legal-block"><h2>{i + 1}. {h}</h2><p>{p}</p></div>)}
+    </article>
+  );
+}
+
 const readLang = () => { try { return localStorage.getItem('lang') === 'ur' ? 'ur' : 'en'; } catch { return 'en'; } };
 
 export default function App() {
   const [lang, setLang] = useState(readLang);
   const t = copy[lang];
+  const path = window.location.pathname.replace(/\/+$/, '');
+  const legalKey = path === '/terms' ? 'terms' : path === '/privacy' ? 'privacy' : null;
+  const h = (x) => (legalKey ? `/${x}` : x); // on legal pages anchors point back to the home page
   const rtl = lang === 'ur';
+  const [consent, setConsent] = useState(readConsent);
+  const [cookieView, setCookieView] = useState(() => (readConsent() ? null : 'banner'));
+  const saveChoice = (choice) => { saveConsent(choice); setConsent(readConsent()); setCookieView(null); };
   const [site, setSite] = useState(DEFAULTS);
   const [open, setOpen] = useState(false);
   const [qRef, qSeen] = useInView();
@@ -128,9 +149,10 @@ export default function App() {
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = rtl ? 'rtl' : 'ltr';
-    document.title = t.title;
-    try { localStorage.setItem('lang', lang); } catch { /* storage can be blocked */ }
-  }, [lang, rtl, t.title]);
+    document.title = legalKey ? `${legal[lang][legalKey].title} | TGW` : t.title;
+    // the chosen language is only remembered when the visitor allows "Preferences" cookies
+    try { if (consent?.preferences) localStorage.setItem('lang', lang); else localStorage.removeItem('lang'); } catch { /* storage can be blocked */ }
+  }, [lang, rtl, t.title, legalKey, consent]);
   useEffect(() => {
     const onKey = (e) => e.key === 'Escape' && setMenu(false);
     window.addEventListener('keydown', onKey);
@@ -145,9 +167,9 @@ export default function App() {
     <>
       <header className="nav">
         <div className="wrap nav-in">
-          <a href="#home" aria-label={t.homeAria}><img src={logo} alt="TGW" className="logo" /></a>
+          <a href={h('#home')} aria-label={t.homeAria}><img src={logo} alt="TGW" className="logo" /></a>
           <nav id="site-nav" aria-label="Main" className={menu ? 'open' : ''} onClick={(e) => e.target.closest('a') && setMenu(false)}>
-            {t.nav.map(([label, href], i) => <a key={href} href={href} className={i === 0 ? 'on' : ''}>{label}</a>)}
+            {t.nav.map(([label, href], i) => <a key={href} href={h(href)} className={i === 0 ? 'on' : ''}>{label}</a>)}
             <button type="button" className="lang lang-menu" lang={rtl ? 'en' : 'ur'} aria-label={t.switchLabel} onClick={() => { setLang(rtl ? 'en' : 'ur'); setMenu(false); }}>{t.switchTo}</button>
           </nav>
           <div className="nav-actions">
@@ -161,6 +183,8 @@ export default function App() {
       </header>
 
       <main>
+        {legalKey ? <Legal doc={legal[lang][legalKey]} text={legal[lang]} /> : (
+<>
         <section id="home" className="wrap">
           <div className="hero" style={{ '--hero': `url(${rtl ? heroRtl : hero})` }}>
             <h1><b>{t.hero.a}</b><br />{t.hero.b} <b>{t.hero.c}</b></h1>
@@ -260,6 +284,8 @@ export default function App() {
             </div>
           </div>
         </section>
+</>
+        )}
       </main>
 
       <footer id="expertise">
@@ -267,20 +293,24 @@ export default function App() {
           <h2 className="title"><Title p={{ ...t.footer.title, bold: t.footer.title.bold }} /></h2>
           <div className="fgrid">
             <h3>{t.footer.quick}</h3>
-            <ul>{t.footer.links.map(([label, href]) => <li key={href}><a href={href}>{label}</a></li>)}</ul>
+            <ul>{t.footer.links.map(([label, href]) => <li key={href}><a href={h(href)}>{label}</a></li>)}</ul>
             {t.footer.areas.map((col, i) => <ul key={i}>{col.map((x) => <li key={x}>{x}</li>)}</ul>)}
             <ul><li><Num>{PHONE}</Num></li><li><Num>{EMAIL}</Num></li><li>{t.contact.address}</li></ul>
           </div>
           <div className="fbar">
             <img src={logoWhite} alt="TGW" className="logo" />
+            <div className="fright">
             <div className="social">
               <a href={site.facebook} target="_blank" rel="noreferrer"><Facebook />{t.contact.facebook}</a>
               <a href={site.instagram} target="_blank" rel="noreferrer"><Instagram />{t.contact.instagram}</a>
               <a href={site.whatsapp} target="_blank" rel="noreferrer"><img src={waIcon} alt="" width="20" height="20" />{t.contact.whatsapp}</a>
             </div>
+            <div className="legal-links"><a href="/terms">{t.footer.terms}</a><a href="/privacy">{t.footer.privacy}</a><button type="button" onClick={() => setCookieView('settings')}>{t.cookie.footer}</button></div>
+            </div>
           </div>
         </div>
       </footer>
+      {cookieView && <CookieBanner key={cookieView} initial={cookieView} c={t.cookie} consent={consent} onSave={saveChoice} onClose={() => setCookieView(null)} />}
       <ContactModal open={open} onClose={() => setOpen(false)} services={site.services} whatsapp={site.whatsapp} t={t} />
     </>
   );

@@ -1,4 +1,22 @@
-dist
+# Secrets: never commit these
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+
+# Dependencies, build output, runtime data and logs
 node_modules
-server/.env
+dist
+.vercel
 server/data
+*.log
+npm-debug.log*
+coverage
+.DS_Store
