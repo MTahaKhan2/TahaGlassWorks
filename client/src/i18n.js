@@ -6,7 +6,7 @@ export const copy = {
     homeAria: 'TGW home', menuOpen: 'Open menu', menuClose: 'Close menu',
     nav: [['Home', '#home'], ['About Us', '#approach'], ['What We Do', '#values'], ['Our Services', '#expertise'], ['Our Projects', '#projects']],
     getInTouch: 'Get in Touch',
-    hero: { a: 'Premium Glass & Aluminium', b: 'Solutions for', c: 'Modern Spaces.', sub: 'Quality craftsmanship. Reliable materials. Professional installation.', explore: 'Explore Our Work', role: 'Proprietor:', owner: 'Zahid Ahmed' },
+    hero: { a: 'Premium Glass & Aluminium', b: 'Solutions for', c: 'Modern Spaces.', sub: 'Serving Mirpurkhas, Karachi & Hyderabad with quality glass, aluminium and professional installation.', explore: 'Explore Our Work', role: 'Proprietor:', owner: 'Zahid Ahmed' },
     approach: { label: 'Our Approach', h: 'From selecting quality materials to delivering precise workmanship, we focus on every detail to bring your vision to life.', p: 'We combine experience, precision, and quality to create solutions that elevate every space.' },
     trends: { title: { pre: 'Our', em: 'Trends' }, p: 'Explore the designs people are choosing right now. Swipe sideways to preview more.', badge: 'Trending', gallery: 'Trending designs', prev: 'Previous', next: 'Next', placeholder: 'Image coming soon' },
     values: {
@@ -30,7 +30,7 @@ export const copy = {
     cta: { h: 'Ready to Transform Your Space?', p: "Looking for premium glass and aluminium solutions? Let our experience and craftsmanship bring your vision to life. Get in touch and let's build something exceptional together.", btn: 'Get a Free Quote' },
     contact: { tagBold: 'Quality craftsmanship.', tag: 'Glass & Aluminium built to last.', call: 'Call us', email: 'Email', address: 'Old Palace cinema, Sir Syed Rd, Muslimabad, Mirpur Khās, 69000', follow: 'Follow Us', instagram: 'Instagram', whatsapp: 'WhatsApp', facebook: 'Facebook' },
     footer: {
-      title: { pre: 'Our', em: 'areas', mid: 'of', bold: 'expertise' }, quick: 'Quick Links', terms: 'Terms & Conditions', privacy: 'Privacy Policy',
+      title: { pre: 'Glass', em: 'and', mid: 'Aluminum', bold: 'Solutions.' }, quick: 'Quick Links', terms: 'Terms & Conditions', privacy: 'Privacy Policy',
       links: [['Home', '#home'], ['About Us', '#approach'], ['Services', '#expertise'], ['Our Work', '#projects'], ['Contact Us', '#contact']],
       areas: [['Glass Installation', 'Glass Partitions', 'Decorative Glass', 'Custom Glass Work'], ['Aluminium Windows', 'Aluminium Doors', 'Custom Aluminium Work']],
     },
