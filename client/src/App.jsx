@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Instagram, Facebook, Close, Quote, Menu } from './Icons.jsx';
+import { ArrowUpRight, Instagram, Facebook, Close, Quote, Menu, Chevron, TrendUp, MirrorIcon } from './Icons.jsx';
+import { TRENDS } from './trends.js';
 import { TESTIMONIALS } from './testimonials.js';
 import { copy } from './i18n.js';
 import { legal } from './legal.js';
@@ -32,8 +33,8 @@ const PROJECT_IMGS = [p1, p2, p3, p4];
 const BRANDS = [[chawla, 'Chawla Aluminium'], [prime, 'Prime Aluminium Industries'], [luckyLogo, 'Lucky Aluminum'], [ghani, 'Ghani Glass'], [tariq, 'Tariq Float Glass']];
 
 // Only plain web links or in-page anchors are allowed for project links
-const projectLink = (u) => (typeof u === 'string' && /^(https?:\/\/|#)/.test(u.trim()) ? u.trim() : null);
-const photoSrc = (u) => (typeof u === 'string' && /^(https?:\/\/|\/)/.test(u.trim()) ? u.trim() : null);
+const projectLink = (u) => (typeof u === 'string' && /^(https:\/\/|#)/.test(u.trim()) ? u.trim() : null);
+const photoSrc = (u) => (typeof u === 'string' && /^(https:\/\/|\/(?!\/))/.test(u.trim()) ? u.trim() : null);
 const initials = (n = '') => n.trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
 const Avatar = ({ name, photo }) => (photoSrc(photo) ? <img className="avatar" src={photoSrc(photo)} alt="" loading="lazy" /> : <span className="avatar" aria-hidden="true">{initials(name)}</span>);
 // true once the element has scrolled into view (used for the reveal animation)
@@ -115,6 +116,63 @@ function ContactModal({ open, onClose, services, whatsapp, t }) {
         )}
       </div>
     </dialog>
+  );
+}
+
+// Horizontal swipe carousel: touch swipe, mouse drag, trackpad, keyboard arrows and prev/next buttons
+function Trends({ t, rtl }) {
+  const c = t.trends;
+  const track = useRef(null);
+  const drag = useRef(null);
+  const [edge, setEdge] = useState({ prev: false, next: true });
+  const sync = () => {
+    const el = track.current;
+    if (!el) return;
+    const pos = Math.abs(el.scrollLeft), max = el.scrollWidth - el.clientWidth;
+    setEdge({ prev: pos > 4, next: pos < max - 4 });
+  };
+  useEffect(() => {
+    sync();
+    window.addEventListener('resize', sync);
+    return () => window.removeEventListener('resize', sync);
+  }, [rtl]);
+  const go = (dir) => {
+    const el = track.current;
+    const step = (el.firstElementChild?.getBoundingClientRect().width || 300) + 16;
+    el.scrollBy({ left: dir * step * (rtl ? -1 : 1) });
+  };
+  const down = (e) => { if (e.pointerType === 'mouse' && e.button === 0) drag.current = { x: e.clientX, left: track.current.scrollLeft, moved: false }; };
+  const move = (e) => {
+    const d = drag.current, el = track.current;
+    if (!d) return;
+    const dx = e.clientX - d.x;
+    if (!d.moved && Math.abs(dx) > 4) { d.moved = true; el.classList.add('dragging'); }
+    if (d.moved) el.scrollLeft = d.left - dx;
+  };
+  const up = () => { if (drag.current?.moved) track.current.classList.remove('dragging'); drag.current = null; };
+  return (
+    <section id="trends" className="wrap">
+      <div className="head"><h2 className="title"><Title p={c.title} /></h2><p>{c.p}</p></div>
+      <div className="tr-nav">
+        <button type="button" className="tr-btn tr-prev" aria-label={c.prev} disabled={!edge.prev} onClick={() => go(-1)}><Chevron /></button>
+        <button type="button" className="tr-btn tr-next" aria-label={c.next} disabled={!edge.next} onClick={() => go(1)}><Chevron /></button>
+      </div>
+      <ul className="tr-track" ref={track} tabIndex={0} aria-label={c.gallery} onScroll={sync} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerLeave={up} onPointerCancel={up}>
+        {TRENDS.map((item, i) => {
+          const r = rtl && item.ur ? { ...item, ...item.ur } : item;
+          const img = photoSrc(item.image);
+          return (
+            <li className="tr-item" key={i}>
+              <div className={`tr-media ph-${i % 5}`}>
+                {img ? <img src={img} alt={r.title} loading="lazy" draggable="false" /> : <div className="tr-ph" role="img" aria-label={c.placeholder}><MirrorIcon /></div>}
+                <span className="tr-badge"><TrendUp />{c.badge}</span>
+              </div>
+              <div className="tr-info"><h3>{r.title}</h3><p className="tr-price">{r.price}</p></div>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
   );
 }
 
@@ -202,6 +260,8 @@ export default function App() {
             <Btn onClick={quote}>{t.getInTouch}</Btn>
           </div>
         </section>
+
+        {TRENDS.length > 0 && <Trends t={t} rtl={rtl} />}
 
         <section id="values" className="wrap">
           <div className="head"><h2 className="title"><Title p={t.values.title} /></h2><p>{t.values.p}</p></div>

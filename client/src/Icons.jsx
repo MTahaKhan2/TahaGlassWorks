@@ -5,3 +5,6 @@ export const Facebook = () => (<svg {...p} fill="currentColor"><path d="M24 12a1
 export const Close = () => (<svg {...p} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>);
 export const Quote = () => (<svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M9.5 5C6 6.4 4 9.3 4 13v6h6v-6H7c0-2 1-3.600 3.500-4.700L9.500 5Zm10 0c-3.500 1.400-5.500 4.300-5.500 8v6h6v-6h-3c0-2 1-3.600 3.500-4.700L19.500 5Z"/></svg>);
 export const Menu = () => (<svg {...p} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>);
+export const Chevron = () => (<svg {...p} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m9 5 7 7-7 7" /></svg>);
+export const TrendUp = () => (<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="m3 17 6-6 4 4 8-8M15 7h6v6" /></svg>);
+export const MirrorIcon = () => (<svg width="84" height="84" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><ellipse cx="32" cy="27" rx="15" ry="20" /><path d="M24 20c1.500-3 4-5 7-5.500M32 47v10M23 57h18" /></svg>);

@@ -8,6 +8,7 @@ export const copy = {
     getInTouch: 'Get in Touch',
     hero: { a: 'Premium Glass & Aluminium', b: 'Solutions for', c: 'Modern Spaces.', sub: 'Quality craftsmanship. Reliable materials. Professional installation.', explore: 'Explore Our Work', role: 'Proprietor:', owner: 'Zahid Ahmed' },
     approach: { label: 'Our Approach', h: 'From selecting quality materials to delivering precise workmanship, we focus on every detail to bring your vision to life.', p: 'We combine experience, precision, and quality to create solutions that elevate every space.' },
+    trends: { title: { pre: 'Our', em: 'Trends' }, p: 'Explore the designs people are choosing right now. Swipe sideways to preview more.', badge: 'Trending', gallery: 'Trending designs', prev: 'Previous', next: 'Next', placeholder: 'Image coming soon' },
     values: {
       title: { pre: 'Our', em: 'Main', bold: 'values' },
       p: 'We believe in building lasting relationships through quality craftsmanship, trusted materials, and a commitment to excellence in every project.',
@@ -60,6 +61,7 @@ export const copy = {
     getInTouch: 'رابطہ کریں',
     hero: { a: 'جدید جگہوں کے لیے', b: 'پریمیم شیشہ اور', c: 'ایلومینیم کے حل۔', sub: 'معیاری کاریگری۔ قابلِ اعتماد مواد۔ پیشہ ورانہ تنصیب۔', explore: 'ہمارا کام دیکھیں', role: 'پروپرائیٹر:', owner: 'زاہد احمد' },
     approach: { label: 'ہمارا طریقۂ کار', h: 'معیاری مواد کے انتخاب سے لے کر درست کاریگری تک، ہم ہر تفصیل پر توجہ دیتے ہیں تاکہ آپ کا خواب حقیقت بن سکے۔', p: 'ہم تجربے، درستگی اور معیار کو یکجا کر کے ایسے حل تیار کرتے ہیں جو ہر جگہ کی خوبصورتی بڑھاتے ہیں۔' },
+    trends: { title: { pre: 'ہمارے', em: 'ٹرینڈز' }, p: 'وہ ڈیزائن دیکھیں جو آج کل سب سے زیادہ پسند کیے جا رہے ہیں۔ مزید دیکھنے کے لیے سائیڈ پر سوائپ کریں۔', badge: 'ٹرینڈنگ', gallery: 'ٹرینڈنگ ڈیزائنز', prev: 'پچھلا', next: 'اگلا', placeholder: 'تصویر جلد آ رہی ہے' },
     values: {
       title: { pre: 'ہماری', em: 'بنیادی', bold: 'اقدار' },
       p: 'ہم معیاری کاریگری، قابلِ اعتماد مواد اور ہر پراجیکٹ میں بہترین کارکردگی کے عزم کے ساتھ دیرپا تعلقات قائم کرنے پر یقین رکھتے ہیں۔',
@@ -83,7 +85,7 @@ export const copy = {
     footer: {
       title: { pre: 'ہمارے مہارت کے', em: 'شعبے' }, quick: 'فوری لنکس', terms: 'شرائط و ضوابط', privacy: 'رازداری کی پالیسی',
       links: [['ہوم', '#home'], ['ہمارے بارے میں', '#approach'], ['خدمات', '#expertise'], ['ہمارا کام', '#projects'], ['ہم سے رابطہ', '#contact']],
-      areas: [['شیشے کی تنصیب', 'شیشے کی پارٹیشنز', 'گرافکس اور اینیمیشنز', 'ڈیکوریٹو گلاس', 'حسبِ ضرورت شیشے کا کام'], ['ایلومینیم کھڑکیاں', 'ایلومینیم دروازے', 'حسبِ ضرورت ایلومینیم کا کام']],
+      areas: [['شیشے کی تنصیب', 'شیشے کی پارٹیشنز', 'ڈیکوریٹو گلاس', 'حسبِ ضرورت شیشے کا کام'], ['ایلومینیم کھڑکیاں', 'ایلومینیم دروازے', 'حسبِ ضرورت ایلومینیم کا کام']],
     },
     cookie: {
       title: 'ہم آپ کی پرائیویسی کی قدر کرتے ہیں',
@@ -95,7 +97,7 @@ export const copy = {
       analyticsCat: ['تجزیات', 'ویب سائٹ ٹریفک کو سمجھنے میں مدد کرتی ہے۔ صرف آپ کی اجازت سے استعمال ہوتی ہے۔'],
       save: 'میرا انتخاب محفوظ کریں', acceptAll: 'سب قبول کریں', back: 'واپس', footer: 'کوکیز کی ترتیبات',
     },
-    services: { 'Glass Installation': 'شیشے کی تنصیب', 'Glass Partitions': 'شیشے کی پارٹیشنز', 'Decorative Glass': 'ڈیکوریٹو گلاس', 'Custom Glass Work': 'حسبِ ضرورت شیشے کا کام', 'Aluminium Windows': 'ایلومینیم کھڑکیاں', 'Aluminium Doors': 'ایلومینیم دروازے', 'Custom Aluminium Work': 'حسبِ ضرورت ایلومینیم کا کام' },
+    services: { 'Glass Installation': 'شیشے کی تنصیب', 'Glass Partitions': 'شیشے کی پارٹیشنز', 'Graphics & Animations': 'گرافکس اور اینیمیشنز', 'Decorative Glass': 'ڈیکوریٹو گلاس', 'Custom Glass Work': 'حسبِ ضرورت شیشے کا کام', 'Aluminium Windows': 'ایلومینیم کھڑکیاں', 'Aluminium Doors': 'ایلومینیم دروازے', 'Custom Aluminium Work': 'حسبِ ضرورت ایلومینیم کا کام' },
     modal: {
       title: 'مفت کوٹیشن حاصل کریں', sub: 'ہمیں بتائیں آپ کو کیا چاہیے۔ ہم جلد آپ سے رابطہ کریں گے۔', name: 'نام', phone: 'فون نمبر', email: 'ای میل', service: 'سروس', choose: 'سروس منتخب کریں', message: 'پیغام (اختیاری)',
       send: 'درخواست بھیجیں', sending: 'بھیجا جا رہا ہے…', doneTitle: 'درخواست بھیج دی گئی', doneText: 'شکریہ۔ ہم آپ کی ای میل یا فون پر رابطہ کریں گے۔ فوری جواب چاہیے؟ ہمیں واٹس ایپ پر پیغام کریں۔', waBtn: 'واٹس ایپ پر پیغام کریں', close: 'بند کریں',

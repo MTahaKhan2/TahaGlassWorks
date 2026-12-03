@@ -192,3 +192,28 @@ html[lang=ur] .cookie-body h2{line-height:1.8}html[lang=ur] .c-btn{line-height:1
  .crows{text-align:start}
 }
 @media(prefers-reduced-motion:reduce){.cookie,.cookie.out{animation:none}.cookie.out{display:none}}
+
+/* Our Trends: horizontal swipe carousel */
+.tr-nav{display:flex;gap:10px;justify-content:flex-end;margin:-6px 0 16px}
+.tr-btn{width:46px;height:46px;border-radius:50%;border:1px solid #d6dcea;background:#fff;color:var(--navy);display:grid;place-items:center;cursor:pointer;transition:background .2s,opacity .2s}
+.tr-btn:hover:not(:disabled){background:#f1f4fa}.tr-btn:disabled{opacity:.35;cursor:default}
+.tr-prev svg{transform:scaleX(-1)}html[dir=rtl] .tr-prev svg{transform:none}html[dir=rtl] .tr-next svg{transform:scaleX(-1)}
+.tr-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;cursor:grab;padding:0 0 6px}
+.tr-track::-webkit-scrollbar{display:none}
+.tr-track.dragging{scroll-snap-type:none;scroll-behavior:auto;cursor:grabbing;user-select:none}
+.tr-item{flex:none;width:clamp(240px,26vw,340px);scroll-snap-align:start}
+.tr-media{position:relative;aspect-ratio:3/4;border-radius:24px;overflow:hidden;background:#111}
+.tr-media img{width:100%;height:100%;object-fit:cover;-webkit-user-drag:none;user-select:none}
+.tr-ph{position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.5)}
+.ph-0{background:linear-gradient(135deg,#1a396e,#0c1424)}
+.ph-1{background:linear-gradient(135deg,#27272a,#111214)}
+.ph-2{background:linear-gradient(135deg,#2f5ca8,#14264a)}
+.ph-3{background:linear-gradient(135deg,#3b3f4a,#15171c)}
+.ph-4{background:linear-gradient(135deg,#1a396e,#27272a)}
+.tr-badge{position:absolute;top:14px;inset-inline-start:14px;display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--navy);font-weight:700;font-size:13px;line-height:1;padding:9px 13px;border-radius:999px;box-shadow:0 6px 18px -8px rgba(0,0,0,.4)}
+.tr-info{padding:16px 4px 0;display:grid;gap:4px}
+.tr-info h3{font-size:clamp(18px,1.6vw,21px);font-weight:600;line-height:1.3}
+.tr-price{font-size:clamp(17px,1.5vw,19px);font-weight:700;color:var(--navy)}
+html[lang=ur] .tr-info h3{line-height:1.9}html[lang=ur] .tr-badge{line-height:1.8;padding-block:5px}
+@media(max-width:700px){.tr-nav{display:none}.tr-item{width:min(76vw,300px)}}
+@media(prefers-reduced-motion:reduce){.tr-track{scroll-behavior:auto}}
